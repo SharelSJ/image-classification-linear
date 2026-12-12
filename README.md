@@ -127,7 +127,7 @@ $$s_c=\sum_{u,v}q_c(u,v)+b_c$$
 
 The weight templates are fixed after training. Contribution maps depend on the input image and class. They explain numerical contributions to a class score, not semantic understanding or the relative advantage over another class. Each image is scored against all three templates.
 
-## Experiments
+## Training Configurations & Experiments
 
 | Variable | Search space |
 |---|---|
@@ -169,6 +169,13 @@ Balanced accuracy is the mean of per-class recall.
 - **Input representation:** The 64 × 64 configuration correctly classified at least one image from each class and improved both test accuracy and balanced accuracy, but still predicted exterior for 18 of 20 test images.
 - **Overfitting and generalization:** The higher-resolution configuration achieved 100% training accuracy but much lower validation accuracy. Raw pixel features, the small dataset and cross-project differences are potential contributing factors.
 - **Calibration:** Several incorrect predictions received near-100% softmax probabilities. High model confidence does not imply correctness.
+
+![Evolution of learned class weights](notebooks/figures/linear_weight_evolution.webp)
+At initialization, the weights are small random values. During training, gradient descent adjusts the weights to favor or penalize specific RGB intensities at each pixel location for each class.
+
+All images use the same signed RGB scale to make changes in weight magnitude and pattern visible.
+
+One thing to look for: the initial weights may appear almost entirely gray because they are so small relative to the trained weights. That is intentional.
 
 ### Comparison with Project 01
 
