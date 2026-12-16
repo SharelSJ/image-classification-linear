@@ -1,6 +1,6 @@
 # Architectural Scene Classification Using a Linear Classifier
 
-*Pixels to Worlds · 02*
+*Pixels to Worlds · 02* (Classical Classification)
 
 ## How can a classifier learn to infer semantic categories from pixel representations?
 
